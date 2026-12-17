@@ -43,18 +43,19 @@ h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.05;margin:0}
 .wedge li{margin:6px 0}
 .wedge li b{color:var(--text)}
 /* Walkthrough controls */
-.controls{position:sticky;top:0;z-index:20;background:rgba(8,13,18,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
-.controls-inner{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.mode-toggle{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
-.mode-toggle button{border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px}
+.controls{position:sticky;top:0;z-index:20;background:rgba(8,13,18,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+.controls-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mode-toggle{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px}
+.mode-toggle button{border:0;background:transparent;color:var(--muted);padding:5px 10px;border-radius:999px;font-weight:800;font-size:12px}
 .mode-toggle button.active{background:var(--text);color:#0A1118}
 .progress-wrap{flex:1;min-width:200px}
-.progress-label{font-size:12px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;margin-bottom:6px}
-.progress{height:8px;background:#1B2A3B;border-radius:999px;overflow:hidden}
+.progress-label{font-size:12px;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;margin-bottom:3px}
+.progress{height:5px;background:#1B2A3B;border-radius:999px;overflow:hidden}
 .progress i{display:block;height:100%;background:var(--green);width:14%;transition:width .35s}
-.steps{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
-.step-pill{border:1px solid var(--line);background:var(--panel);color:var(--muted2);border-radius:999px;padding:8px 11px;font-size:13px;font-weight:700;display:flex;gap:7px;align-items:center}
-.step-pill i{width:22px;height:22px;border-radius:50%;background:#22344A;color:#fff;display:grid;place-items:center;font-style:normal;font-size:12px;flex:none}
+.steps{display:flex;flex-wrap:nowrap;gap:5px;margin-top:7px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.steps::-webkit-scrollbar{display:none}
+.step-pill{border:1px solid var(--line);background:var(--panel);color:var(--muted2);border-radius:999px;padding:5px 9px;font-size:12px;font-weight:700;display:flex;gap:5px;align-items:center;flex:none;white-space:nowrap}
+.step-pill i{width:18px;height:18px;border-radius:50%;background:#22344A;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px;flex:none}
 .step-pill.active{border-color:var(--green);color:var(--text);background:var(--green-dim)}
 .step-pill.active i{background:var(--green);color:#04120C}
 .step-pill.done i{background:var(--green);color:#04120C}
@@ -423,7 +424,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
 
   <!-- STEP 7 FORM CHECK -->
   <section class="stage-panel" data-panel="6">
-    <div class="panel-head"><div><h2>Form Check — AI Video Analysis</h2><p>Maya props her phone up and films one set. Pose tracking reads every rep — joint angles, bar speed, bar path — scores it, and writes the summary. <b style="color:#fff">Her coach approves the cues before she sees a word of it.</b></p></div><span class="tag">Client + Coach · AI Form Check</span></div>
+    <div class="panel-head"><div><h2>Form Check — AI Video Analysis</h2><p>The client films a set on her phone — or the coach uploads one from an in-person session. Either way it gets analyzed: pose tracking reads every rep — joint angles, bar speed, bar path — scores it, and writes the summary. <b style="color:#fff">The coach approves the cues before the client sees a word of it.</b></p></div><span class="tag">Client + Coach · AI Form Check</span></div>
 
     <div class="grid2">
       <div class="card">
@@ -515,7 +516,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <li><b style="color:#fff">Stripe Connect payments</b> + dunning</li>
         <li><b style="color:#fff">Export everything</b> — CSV / JSON, no walled garden</li>
         <li><b style="color:#fff">Exercise library</b> — 150–200 core + coach uploads (licensed, not copied)</li>
-        <li><b style="color:#fff">Form Check (AI video)</b> — client films a set; pose tracking scores every rep (angles, bar speed, tempo) and drafts the summary — coach approves the cues before the client sees them</li>
+        <li><b style="color:#fff">Form Check (AI video)</b> — client or coach uploads a set; pose tracking scores every rep (angles, bar speed, tempo) and drafts the summary — coach approves the cues before the client sees them</li>
       </ul></div>
       <div class="card"><h3 style="color:var(--amber)">What's NOT in v1 — on purpose</h3><ul>
         <li><b style="color:#fff">No meal plans / food database</b> — macro targets + MyFitnessPal / Cronometer link only</li>
@@ -544,7 +545,7 @@ var steps=[
  {title:"THE WEDGE — the client's workout already changed",text:"Maya slept 5h 12m, HRV is <b>−18% vs her own 14-night baseline</b>, Ready is 48. Her coach's rule scaled today <b>−10%</b> before she opened the app — original vs adjusted, side by side, with a plain-English why.",label:"Client: Today (Recovery)"},
  {title:"Logging that respects a person mid-workout",text:"<b>Last: 185 × 5</b> is pre-filled, the suggestion is today's scaled load, logging a set <b>auto-starts the rest timer</b>, and RPE / pain are one tap. Try it: log a set and watch the timer.",label:"Client: Workout Logging"},
  {title:"Check-in in 20 seconds, not a form from 2014",text:"Sleep, protein, steps, soreness — big taps, no typing. The <b>voice check-in</b> lands structured in the coach's queue. Confirm all four habits, then submit.",label:"Client: Habits & Check-in"},
- {title:"NEW · Form Check — the set films itself, the AI reads every rep",text:"Maya props her phone up and films one set. Pose tracking reads <b>33 body landmarks</b> — elbow angle <b>61°</b>, bar speed <b>0.65 m/s</b>, bar tilt, tempo — scores each rep and writes the summary with cues: <b>“narrow the grip, wrists over elbows.”</b> It lands as a <b>draft</b>: her coach approves it before Maya sees a word. Try approving the cues.",label:"AI: Form Check"},
+ {title:"NEW · Form Check — the set films itself, the AI reads every rep",text:"Maya films a set on her phone — or her coach uploads one from their session. Pose tracking reads <b>33 body landmarks</b> — elbow angle <b>61°</b>, bar speed <b>0.65 m/s</b>, bar tilt, tempo — scores each rep and writes the summary with cues: <b>“narrow the grip, wrists over elbows.”</b> It lands as a <b>draft</b>: her coach approves it before Maya sees a word. Try approving the cues.",label:"AI: Form Check"},
  {title:"Flat pricing + a scope that can actually ship",text:"Drag the client slider: a typical per-client bill <b>jumps the moment you add client #6 — and again at #21</b>. Ours doesn't move. Below it, exactly what's in v1 — and what was deliberately left out.",label:"Pricing & V1 Scope"}
 ];
 var current=0, mode='guided';
