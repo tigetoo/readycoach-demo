@@ -3,6 +3,7 @@
 <head>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5029734c-9ec5-4b31-b447-51bd2eecc95e"></script>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
@@ -232,7 +233,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
       <button id="modeGuided" class="active">▶ Guided walk-through</button>
       <button id="modeExplore">Free explore</button>
     </div>
-    <div class="progress-wrap"><div class="progress-label"><span id="progressText">Step 1 of 7 — Coach: Morning Exceptions</span><span id="progressPct">14%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span id="progressText">Step 1 of 8 — Coach: Morning Exceptions</span><span id="progressPct">14%</span></div><div class="progress"><i id="progressBar"></i></div></div>
   </div>
   <div class="steps" id="stepPills"></div>
 </div></div>
@@ -420,8 +421,69 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     </div></div></div>
   </section>
 
-  <!-- STEP 7 PRICING + SCOPE -->
+  <!-- STEP 7 FORM CHECK -->
   <section class="stage-panel" data-panel="6">
+    <div class="panel-head"><div><h2>Form Check — AI Video Analysis</h2><p>Maya props her phone up and films one set. Pose tracking reads every rep — joint angles, bar speed, bar path — scores it, and writes the summary. <b style="color:#fff">Her coach approves the cues before she sees a word of it.</b></p></div><span class="tag">Client + Coach · AI Form Check</span></div>
+
+    <div class="grid2">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>▶ Maya Rivera — Lat Pulldown · Set 2</b><span class="pill green">4 reps detected</span></div>
+        <div style="position:relative;background:linear-gradient(160deg,#1B2A3B,#0B1622);border:1px solid var(--line);border-radius:12px;overflow:hidden">
+          <svg viewBox="0 0 320 240" style="display:block;width:100%" role="img" aria-label="Sample video frame with pose tracking overlay">
+            <rect x="248" y="10" width="52" height="150" rx="6" fill="#22344A"/>
+            <rect x="258" y="22" width="32" height="10" rx="3" fill="#31465F"/>
+            <rect x="258" y="40" width="32" height="10" rx="3" fill="#31465F"/>
+            <rect x="258" y="58" width="32" height="10" rx="3" fill="#31465F"/>
+            <line x1="262" y1="18" x2="196" y2="52" stroke="#5B7A99" stroke-width="2"/>
+            <line x1="150" y1="30" x2="230" y2="30" stroke="#8FA9C4" stroke-width="5" stroke-linecap="round"/>
+            <g id="fcOverlayG">
+              <polyline points="196,52 168,86 150,44" fill="none" stroke="#35D99A" stroke-width="2.5"/>
+              <polyline points="196,52 172,92 196,128" fill="none" stroke="#35D99A" stroke-width="2.5"/>
+              <polyline points="172,92 128,96 122,150" fill="none" stroke="#35D99A" stroke-width="2.5"/>
+              <polyline points="122,150 118,196 132,232" fill="none" stroke="#35D99A" stroke-width="2.5"/>
+              <circle cx="196" cy="52" r="4.5" fill="#fff"/><circle cx="168" cy="86" r="4" fill="#35D99A"/><circle cx="150" cy="44" r="4" fill="#35D99A"/><circle cx="172" cy="92" r="4.5" fill="#fff"/><circle cx="196" cy="128" r="4" fill="#35D99A"/><circle cx="128" cy="96" r="4" fill="#35D99A"/><circle cx="122" cy="150" r="4" fill="#35D99A"/>
+              <path d="M 196 74 A 26 26 0 0 1 176 62" fill="none" stroke="#FFC24B" stroke-width="2"/>
+              <path d="M 150 44 Q 120 90 138 138" fill="none" stroke="#35D99A" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
+            </g>
+            <circle cx="182" cy="34" r="11" fill="#31465F"/>
+            <path d="M 168 60 Q 176 88 172 92 L 128 96 Q 122 70 140 52 Q 158 40 168 60" fill="#31465F"/>
+            <path d="M 128 96 L 196 128 L 190 152 L 120 150 Z" fill="#22344A"/>
+            <path d="M 122 150 L 118 196 L 106 196 L 108 148 Z" fill="#31465F"/>
+            <path d="M 122 150 L 140 190 L 132 232 L 118 196 Z" fill="#22344A"/>
+          </svg>
+          <span class="pill" style="position:absolute;top:10px;left:10px;background:rgba(8,13,18,.85)">Elbow 61°</span>
+          <span class="pill" style="position:absolute;top:10px;right:10px;background:rgba(8,13,18,.85)">Torso 118°</span>
+          <span class="pill" style="position:absolute;bottom:10px;left:10px;background:rgba(8,13,18,.85)">↓ Pull 0.65 m/s</span>
+          <span class="pill" style="position:absolute;bottom:10px;right:10px;background:rgba(8,13,18,.85)">↑ Return 0.19 m/s</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill">Rep scores</span><span class="pill green">96</span><span class="pill green">92</span><span class="pill green">96</span><span class="pill" style="color:var(--amber);border-color:var(--amber)">88</span></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Sample frame — pose tracking simulated for this demo. The real build runs pose estimation (33 body landmarks) on the recorded set; nothing is live-streamed.</p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">AI summary — draft for coach</h3><span class="pill green">Form score 93 / 100</span></div>
+        <p style="color:var(--muted2);font-size:14px;margin:10px 0 0">Clean, controlled pull on all 4 reps — full stretch at the top, no swinging. Two things repeated on <b style="color:#fff">every rep</b>, so they're habits, not accidents:</p>
+        <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted2);font-size:14px">
+          <li><b style="color:#fff">Narrow the grip — wrists over elbows.</b> Grip is ~2 in too wide; forearms angle out at the bottom of every rep.</li>
+          <li><b style="color:#fff">Even the hands.</b> Bar tilts 2.3 cm left at the top — left side is leading the return.</li>
+        </ul>
+        <div class="grid3" style="margin-top:12px">
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">PHASE SCORES</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">Pull 96 · Bottom 92<br>Return 96 · Top 88</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">TEMPO</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">1.8s pull · 0.9s hold<br>2.4s return</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">BAR TILT</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">2.3 cm left<br>at top position</p></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          <button class="btn primary" id="fcSend">Approve &amp; send cues to Maya</button>
+          <button class="btn" id="fcOverlay">Hide tracking overlay</button>
+        </div>
+        <p id="fcStatus" style="color:var(--green);font-weight:800;font-size:13.5px;min-height:20px;margin:10px 0 0"></p>
+        <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0">The AI drafts; the coach decides. Nothing reaches the client until the coach approves it — and a low score files itself into the coach's Morning Exceptions.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 PRICING + SCOPE -->
+  <section class="stage-panel" data-panel="7">
     <div class="panel-head"><div><h2>Pricing &amp; V1 Scope</h2><p>Flat pricing is the business wedge. Scope discipline is how v1 ships at all.</p></div><span class="tag">Pricing · The Simple Version</span></div>
 
     <div class="card slider-card" style="margin-bottom:14px">
@@ -453,6 +515,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <li><b style="color:#fff">Stripe Connect payments</b> + dunning</li>
         <li><b style="color:#fff">Export everything</b> — CSV / JSON, no walled garden</li>
         <li><b style="color:#fff">Exercise library</b> — 150–200 core + coach uploads (licensed, not copied)</li>
+        <li><b style="color:#fff">Form Check (AI video)</b> — client films a set; pose tracking scores every rep (angles, bar speed, tempo) and drafts the summary — coach approves the cues before the client sees them</li>
       </ul></div>
       <div class="card"><h3 style="color:var(--amber)">What's NOT in v1 — on purpose</h3><ul>
         <li><b style="color:#fff">No meal plans / food database</b> — macro targets + MyFitnessPal / Cronometer link only</li>
@@ -481,6 +544,7 @@ var steps=[
  {title:"THE WEDGE — the client's workout already changed",text:"Maya slept 5h 12m, HRV is <b>−18% vs her own 14-night baseline</b>, Ready is 48. Her coach's rule scaled today <b>−10%</b> before she opened the app — original vs adjusted, side by side, with a plain-English why.",label:"Client: Today (Recovery)"},
  {title:"Logging that respects a person mid-workout",text:"<b>Last: 185 × 5</b> is pre-filled, the suggestion is today's scaled load, logging a set <b>auto-starts the rest timer</b>, and RPE / pain are one tap. Try it: log a set and watch the timer.",label:"Client: Workout Logging"},
  {title:"Check-in in 20 seconds, not a form from 2014",text:"Sleep, protein, steps, soreness — big taps, no typing. The <b>voice check-in</b> lands structured in the coach's queue. Confirm all four habits, then submit.",label:"Client: Habits & Check-in"},
+ {title:"NEW · Form Check — the set films itself, the AI reads every rep",text:"Maya props her phone up and films one set. Pose tracking reads <b>33 body landmarks</b> — elbow angle <b>61°</b>, bar speed <b>0.65 m/s</b>, bar tilt, tempo — scores each rep and writes the summary with cues: <b>“narrow the grip, wrists over elbows.”</b> It lands as a <b>draft</b>: her coach approves it before Maya sees a word. Try approving the cues.",label:"AI: Form Check"},
  {title:"Flat pricing + a scope that can actually ship",text:"Drag the client slider: a typical per-client bill <b>jumps the moment you add client #6 — and again at #21</b>. Ours doesn't move. Below it, exactly what's in v1 — and what was deliberately left out.",label:"Pricing & V1 Scope"}
 ];
 var current=0, mode='guided';
@@ -493,18 +557,23 @@ function showStep(n){
  document.getElementById('narrNum').textContent=current+1;
  document.getElementById('narrTitle').textContent=steps[current].title;
  document.getElementById('narrText').innerHTML=steps[current].text;
- document.getElementById('progressText').textContent='Step '+(current+1)+' of 7 — '+steps[current].label;
- var pct=Math.round((current+1)/7*100); document.getElementById('progressPct').textContent=pct+'%'; document.getElementById('progressBar').style.width=pct+'%';
+ document.getElementById('progressText').textContent='Step '+(current+1)+' of '+steps.length+' — '+steps[current].label;
+ var pct=Math.round((current+1)/steps.length*100); document.getElementById('progressPct').textContent=pct+'%'; document.getElementById('progressBar').style.width=pct+'%';
  document.getElementById('backBtn').disabled=current===0;
- document.getElementById('nextBtn').textContent=current===6?'↺ Back to start':'Next step →';
+ document.getElementById('nextBtn').textContent=current===steps.length-1?'↺ Back to start':'Next step →';
  document.getElementById('narrationBox').style.display=(mode==='explore'?'none':'flex');
  window.scrollTo({top:document.querySelector('.controls').offsetTop,behavior:'smooth'});
 }
-document.getElementById('nextBtn').onclick=function(){showStep(current===6?0:current+1)};
+document.getElementById('nextBtn').onclick=function(){showStep(current===steps.length-1?0:current+1)};
 document.getElementById('backBtn').onclick=function(){showStep(current-1)};
 document.getElementById('modeGuided').onclick=function(){mode='guided';this.classList.add('active');document.getElementById('modeExplore').classList.remove('active');document.getElementById('narrationBox').style.display='flex';document.getElementById('navHint').textContent='Use Next to walk the whole story in order';toast('Guided mode — follow the numbered steps')};
 document.getElementById('modeExplore').onclick=function(){mode='explore';this.classList.add('active');document.getElementById('modeGuided').classList.remove('active');document.getElementById('narrationBox').style.display='none';document.getElementById('navHint').textContent='Free explore — jump to any screen with the tabs above';toast('Free explore — tap any tab to jump screens')};
 var toastTimer; function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2800)}
+
+/* Form Check */
+var fcOverlayOn=true;
+document.getElementById('fcOverlay').onclick=function(){fcOverlayOn=!fcOverlayOn;document.getElementById('fcOverlayG').style.display=fcOverlayOn?'':'none';this.textContent=fcOverlayOn?'Hide tracking overlay':'Show tracking overlay';toast(fcOverlayOn?'Tracking overlay on — 33 landmarks':'Overlay off — raw video')};
+document.getElementById('fcSend').onclick=function(){this.disabled=true;this.textContent='✓ Cues sent to Maya';document.getElementById('fcStatus').textContent='Sent — Maya sees the 2 cues pinned to this workout, with the scored video.';toast('Form cues sent to Maya')};
 
 /* Exceptions */
 var resolvedCount=0;
