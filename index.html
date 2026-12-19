@@ -126,6 +126,24 @@ h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.05;margin:0}
 .type-tag{font-size:11px;font-weight:800;background:#22344A;padding:4px 7px;border-radius:999px;color:var(--muted2)}
 .load-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 @media(max-width:560px){.load-grid{grid-template-columns:1fr}}
+/* Phone fit — added Dec 18, 2026 (Scott: demo didn't scale to his phone) */
+@media(max-width:700px){
+ .wrap{padding:0 12px 32px}
+ .controls-inner{flex-wrap:nowrap;gap:6px}
+ .mode-toggle button{padding:5px 8px;font-size:11px}
+ .progress-wrap{min-width:0}
+ .progress-label{font-size:11px}
+ .progress-label span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .panel-head h2{font-size:22px}
+ .narration{padding:12px 14px;margin:12px 0;gap:10px}
+ .narration h2{font-size:17px}
+ .narration .num{width:30px;height:30px}
+ .card{padding:13px}
+ .big-num{font-size:26px}
+ table.pricing{font-size:12px}
+ .btn{padding:12px 14px}
+ label.btn{display:inline-flex;align-items:center}
+}
 .load-box{background:#0B1622;border:1px solid var(--line);border-radius:11px;padding:10px}
 .load-box span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:800;display:block}
 .load-box b{font-size:17px;font-family:Sora}
@@ -428,6 +446,23 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     <div class="panel-head"><div><h2>Form Check — AI Video Analysis</h2><p>The client films a set on her phone — or the coach uploads one from an in-person session. Either way it gets analyzed: pose tracking reads every rep — joint angles, bar speed, bar path — scores it, and writes the summary. <b style="color:#fff">The coach approves the cues before the client sees a word of it.</b></p></div><span class="tag">Client + Coach · AI Form Check</span></div>
 
     <div class="card" style="margin-bottom:14px;border-color:#1E4A3A"><b style="font-size:14px">📐 Film this lift — Lat Pulldown: FRONT or FRONT-45°</b><p style="color:var(--muted2);font-size:13.5px;margin:5px 0 0">Per-exercise camera matrix: the pulldown is assessed from the <b style="color:#fff">front</b> — grip width and bar tilt are invisible side-on. Camera level at chest height, 6–8 ft away, whole body + full bar travel in frame. The app checks the detected angle against this exercise's required angle before analysing; a side-on pulldown clip is flagged “refilm from the front,” not graded anyway. Squat and deadlift use different angles (side-on / side-45°) — the guidance is per exercise, never one angle for all lifts.</p></div>
+    <div class="card" style="margin-bottom:14px">
+      <b style="font-size:14px">🎥 Get a set in — record it or upload it</b>
+      <p style="color:var(--muted2);font-size:13.5px;margin:5px 0 0">Same door for both sides: the client taps it from the workout screen, the coach taps it from the client file after an in-person session. Record on the spot, or pick a video already on the phone. (Progress photos live in the client file — this door is for set videos.)</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <label class="btn primary" for="fcFileRec" style="cursor:pointer">🎥 Record a set</label>
+        <label class="btn" for="fcFileUp" style="cursor:pointer">⬆ Upload a video</label>
+        <button type="button" class="btn" id="fcSampleBtn">▶ Analyze the sample set</button>
+      </div>
+      <input type="file" id="fcFileRec" accept="video/*" capture="environment" style="display:none" aria-label="Record a set with the camera">
+      <input type="file" id="fcFileUp" accept="video/*" style="display:none" aria-label="Upload a set video from the phone">
+      <div id="fcProgress" style="display:none;margin-top:14px">
+        <div class="progress"><i id="fcProgBar" style="width:4%"></i></div>
+        <p id="fcStage" style="color:var(--muted2);font-size:13.5px;margin:8px 0 0">Reading landmarks…</p>
+      </div>
+      <p id="fcUpStatus" style="color:var(--green);font-weight:800;font-size:13.5px;min-height:20px;margin:10px 0 0"></p>
+      <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0">In this demo the analysis is simulated and no video leaves the page. In the real build, the recorded set is what gets analyzed.</p>
+    </div>
     <div class="grid2">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>▶ Maya Rivera — Lat Pulldown · Set 2</b><span class="pill green">4 reps detected</span></div>
@@ -478,7 +513,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <div style="background:#141C26;border:1px dashed var(--line);border-radius:12px;padding:11px;margin-top:12px"><span style="font-size:11px;color:var(--muted);font-weight:800">BAR PATH — NOT SCORED · SUPPRESSED</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">From a front camera, bar path toward/away from the body can't be read honestly, so the app prints nothing instead of guessing. Filming side-45° would unlock it. Suppressing a number <i>is</i> the feature.</p></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="fcSummaryCard">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">AI summary — draft for coach</h3><span class="pill green">Checks: 6 pass · 1 watch · 1 fix</span></div><p style="font-size:12px;color:var(--muted);margin:6px 0 0">Session consistency score 93/100 — a consistency score, <b>not</b> a validated form grade (validation study is a launch gate — see spec). Checks graded against <b style="color:var(--muted2)">Pulldown Checks v1.0</b>, coach-editable per client. <span style="color:var(--muted2)">Summary text is editable — click it. Each cue can be deleted.</span></p>
         <p id="fcSummary" contenteditable="true" aria-label="AI summary, editable by the coach" style="color:var(--muted2);font-size:14px;margin:10px 0 0;border:1px dashed var(--line);border-radius:10px;padding:9px">Clean, controlled pull on all 4 reps — full stretch at the top, no swinging. Two things repeated on <b style="color:#fff">every rep</b>, so they're habits, not accidents:</p>
         <ul id="fcCues" style="margin:10px 0 0;padding-left:18px;color:var(--muted2);font-size:14px">
@@ -607,6 +642,26 @@ var toastTimer; function toast(msg){var t=document.getElementById('toast');t.tex
 function pilotGo(){showStep(7);setTimeout(function(){var st=document.getElementById('pilotStatus');if(st)st.textContent='';var b=document.getElementById('pilotApply');if(b)b.focus();},60)}
 document.getElementById('pilotCtaHeader').onclick=pilotGo;
 document.getElementById('pilotApply').onclick=function(){this.disabled=true;this.textContent='✓ Application started (demo)';document.getElementById('pilotStatus').textContent='Demo only — in the live product this opens the pilot application: coach details, client count, and migration of your top templates.';toast('Pilot application started (demo)')};
+
+/* Form Check — capture / simulated analysis */
+var fcBusy=false;
+function fcAnalyze(name){
+ if(fcBusy)return; fcBusy=true;
+ var box=document.getElementById('fcProgress'),bar=document.getElementById('fcProgBar'),stage=document.getElementById('fcStage'),status=document.getElementById('fcUpStatus');
+ status.textContent=''; box.style.display='block';
+ var stages=[['Reading 33 landmarks…',22],['Measuring angles, bar path, tempo…',48],['Scoring checks vs Pulldown Checks v1.0…',74],['Drafting the summary for the coach…',94]];
+ stage.textContent='Got it — '+name+'. Reading 33 landmarks…'; bar.style.width='8%';
+ stages.forEach(function(s,i){setTimeout(function(){stage.textContent=s[0];bar.style.width=s[1]+'%'},600*(i+1))});
+ setTimeout(function(){
+   bar.style.width='100%'; stage.textContent='Done.';
+   status.textContent='✓ Analysis ready — the draft below is waiting for coach approval.';
+   box.style.display='none'; fcBusy=false;
+   var card=document.getElementById('fcSummaryCard'); if(card){try{card.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){} card.style.boxShadow='0 0 0 2px var(--green)'; setTimeout(function(){card.style.boxShadow=''},2200);}
+   toast('Analysis ready — draft waiting for coach approval');
+ },600*(stages.length+1));
+}
+document.getElementById('fcSampleBtn').onclick=function(){fcAnalyze('Sample set — Maya, Lat Pulldown Set 2')};
+['fcFileRec','fcFileUp'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(this.files&&this.files[0]){fcAnalyze(this.files[0].name)} this.value=''})});
 
 /* Form Check */
 var fcOverlayOn=true;
