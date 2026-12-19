@@ -22,6 +22,7 @@
 body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,system-ui,sans-serif;line-height:1.5}
 a{color:var(--green)}
 button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,[contenteditable="true"]:focus-visible,.day:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
 h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.05;margin:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 18px 40px}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 0 10px}
@@ -207,14 +208,14 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
 <div class="wrap">
   <div class="topbar">
     <div class="brand"><div class="logo">R</div><div><b>ReadyCoach</b><span>Recovery-driven coaching</span></div></div>
-    <div class="badges"><span class="badge demo">● Sample / Demo Data Only</span><span class="badge">Walk-through Demo</span></div>
+    <div class="badges"><span class="badge demo">● Sample / Demo Data Only</span><span class="badge" title="The product name is a placeholder until trademark clearance completes">⚠ “ReadyCoach” is a working title — not yet trademark-cleared</span><button type="button" class="btn primary small" id="pilotCtaHeader">Apply for the 30-day pilot →</button></div>
   </div>
 
   <section class="hero">
     <div>
       <h1>Last night's recovery <em>changes today's workout.</em></h1>
       <p class="lead">Walk through it screen by screen — the coach's morning, the workout builder, and exactly what your client sees. A fast, familiar coaching workflow, plus a recovery loop that acts on wearable data, load intelligence on every exercise, and flat pricing that doesn't tax growth.</p>
-      <p style="color:var(--muted);font-size:13.5px;margin-top:12px">All people, scores, and workouts below are invented sample data for this demo. Tap everything — every button does something.</p>
+      <p style="color:var(--muted);font-size:13.5px;margin-top:12px">All people, scores, and workouts below are invented sample data for this demo. Tap everything — every button does something.</p><p style="color:var(--amber);font-size:13.5px;margin-top:8px"><b>Straight talk:</b> this is a walk-through of the design — the built product does not exist yet. Nothing here is a live service.</p>
     </div>
     <aside class="wedge">
       <h3>THE WEDGE — IN 20 SECONDS</h3>
@@ -231,8 +232,8 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
 <div class="controls"><div class="wrap" style="padding-bottom:0">
   <div class="controls-inner">
     <div class="mode-toggle" role="tablist" aria-label="Walk-through mode">
-      <button id="modeGuided" class="active">▶ Guided walk-through</button>
-      <button id="modeExplore">Free explore</button>
+      <button type="button" id="modeGuided" class="active">▶ Guided walk-through</button>
+      <button type="button" id="modeExplore">Free explore</button>
     </div>
     <div class="progress-wrap"><div class="progress-label"><span id="progressText">Step 1 of 8 — Coach: Morning Exceptions</span><span id="progressPct">14%</span></div><div class="progress"><i id="progressBar"></i></div></div>
   </div>
@@ -260,40 +261,40 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <div class="avatar" style="background:#FFD9D9">MR</div>
         <div class="exc-main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Maya Rivera — Sample client</b><span class="pill red">READY CRASHED</span></div>
         <p>Ready <strong>48</strong> (was 82 yesterday) · HRV <strong>−18%</strong> vs her 14-night baseline · Sleep 5h 12m. Today's squat is prescribed at 185 lb. Rule you set: Ready &lt; 55 → <strong>−10% load</strong>.</p>
-        <div class="actions"><button class="btn primary act-approve">Approve −10% → 165 lb</button><button class="btn act-override">Override — keep 185 lb</button><button class="btn ghost act-msg">Message</button></div>
-        <div class="msg-box"><input placeholder="Message Maya…" value="Saw your sleep — we scaled today down. How's the knee?"><button class="btn primary act-send">Send</button></div>
+        <div class="actions"><button type="button" class="btn primary act-approve">Approve −10% → 165 lb</button><button type="button" class="btn act-override">Override — keep 185 lb</button><button type="button" class="btn ghost act-msg">Message</button></div>
+        <div class="msg-box"><input aria-label="Prefilled message to this client" placeholder="Message Maya…" value="Saw your sleep — we scaled today down. How's the knee?"><button type="button" class="btn primary act-send">Send</button></div>
         <div class="resolved">✓ Handled — adjustment logged to Maya's outcome record.</div></div>
       </article>
       <article class="card exc" data-exc>
         <div class="avatar" style="background:#FFE3B3">JL</div>
         <div class="exc-main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Jordan Lee — Sample client</b><span class="pill amber">MISSED WORKOUT</span></div>
         <p>Missed <strong>Sunday Upper Body</strong>. Second miss this week. No pain flag, Ready is 78 — this looks like schedule, not recovery.</p>
-        <div class="actions"><button class="btn primary act-resched">Move to today 5 PM</button><button class="btn act-msg">Nudge</button></div>
-        <div class="msg-box"><input value="Hey — moved yesterday's session to today at 5. Still good?"><button class="btn primary act-send">Send</button></div>
+        <div class="actions"><button type="button" class="btn primary act-resched">Move to today 5 PM</button><button type="button" class="btn act-msg">Nudge</button></div>
+        <div class="msg-box"><input aria-label="Prefilled message to this client" value="Hey — moved yesterday's session to today at 5. Still good?"><button type="button" class="btn primary act-send">Send</button></div>
         <div class="resolved">✓ Handled — workout moved, client notified.</div></div>
       </article>
       <article class="card exc" data-exc>
         <div class="avatar" style="background:#CDEBFF">AT</div>
         <div class="exc-main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Alex Tran — Sample client</b><span class="pill red">PAIN FLAGGED</span></div>
         <p>Flagged <strong>left knee pain 4/10</strong> during lunges yesterday + left a voice check-in (0:14). Suggested: swap lunges → leg press this week.</p>
-        <div class="actions"><button class="btn primary act-swap">Swap lunges → leg press</button><button class="btn act-msg">Reply</button></div>
-        <div class="msg-box"><input value="Thanks for flagging — swapping lunges out this week. Tell me how leg press feels."><button class="btn primary act-send">Send</button></div>
+        <div class="actions"><button type="button" class="btn primary act-swap">Swap lunges → leg press</button><button type="button" class="btn act-msg">Reply</button></div>
+        <div class="msg-box"><input aria-label="Prefilled message to this client" value="Thanks for flagging — swapping lunges out this week. Tell me how leg press feels."><button type="button" class="btn primary act-send">Send</button></div>
         <div class="resolved">✓ Handled — swap applied to this week's program.</div></div>
       </article>
       <article class="card exc" data-exc>
         <div class="avatar" style="background:#D9F5D0">SK</div>
         <div class="exc-main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Sofia Kim — Sample client</b><span class="pill amber">CHECK-IN DUE</span></div>
         <p>Weekly check-in due today. Habits: <strong>6/7 protein, 5/7 steps</strong>. Bodyweight trend −0.8 lb this week — on plan.</p>
-        <div class="actions"><button class="btn primary act-msg">Request check-in</button><button class="btn act-viewfile">View client file →</button></div>
-        <div class="msg-box"><input value="Quick check-in when you get a sec — 20 seconds in the app."><button class="btn primary act-send">Send</button></div>
+        <div class="actions"><button type="button" class="btn primary act-msg">Request check-in</button><button type="button" class="btn act-viewfile">View client file →</button></div>
+        <div class="msg-box"><input aria-label="Prefilled message to this client" value="Quick check-in when you get a sec — 20 seconds in the app."><button type="button" class="btn primary act-send">Send</button></div>
         <div class="resolved">✓ Handled — check-in request sent.</div></div>
       </article>
       <article class="card exc" data-exc>
         <div class="avatar" style="background:#E7D9FF">DP</div>
         <div class="exc-main"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>Dev Patel — Sample client</b><span class="pill amber">PAYMENT FAILED</span></div>
         <p>Monthly subscription <strong>$180</strong> — card declined (Stripe). Auto-retry in 2 days; dunning message not yet sent.</p>
-        <div class="actions"><button class="btn primary act-retry">Send payment link</button><button class="btn act-msg">Message</button></div>
-        <div class="msg-box"><input value="Hi Dev — card on file declined. Secure link to update it inside."><button class="btn primary act-send">Send</button></div>
+        <div class="actions"><button type="button" class="btn primary act-retry">Send payment link</button><button type="button" class="btn act-msg">Message</button></div>
+        <div class="msg-box"><input aria-label="Prefilled message to this client" value="Hi Dev — card on file declined. Secure link to update it inside."><button type="button" class="btn primary act-send">Send</button></div>
         <div class="resolved">✓ Handled — payment link sent via Stripe.</div></div>
       </article>
       <article class="card" style="display:grid;place-items:center;text-align:center;padding:26px"><div><div style="font-size:28px">✓</div><b>That's the whole queue.</b><p style="color:var(--muted);font-size:13.5px;margin:6px 0 0">19 other clients need nothing today.<br>When this list is empty, the coach is done with admin.</p></div></article>
@@ -305,7 +306,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     <div class="panel-head"><div><h2>Workout Builder</h2><p>History and load intelligence are <b style="color:#fff">on the exercise itself</b>, while you program — last performance, %1RM, and a suggested load, with no doing the math elsewhere.</p></div><span class="tag">Coach · Builder</span></div>
     <div class="client-switch" id="builderClients">
       <span style="align-self:center;font-size:13px;color:var(--muted);font-weight:800">PROGRAMMING FOR:</span>
-      <button class="active" data-client="maya">Maya Rivera</button><button data-client="jordan">Jordan Lee</button><button data-client="alex">Alex Tran</button>
+      <button type="button" class="active" data-client="maya">Maya Rivera</button><button type="button" data-client="jordan">Jordan Lee</button><button type="button" data-client="alex">Alex Tran</button>
     </div>
     <div class="builder-layout">
       <aside class="card"><h3>Exercise library</h3><p style="color:var(--muted);font-size:12.5px;margin:4px 0 8px">V1: 150–200 licensed core movements + coach uploads. Tap + to add to the selected day.</p>
@@ -326,12 +327,12 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     <div class="panel-head"><div><h2>Client File — Maya Rivera <span style="color:var(--muted);font-size:15px">(sample)</span></h2><p>Program, compliance, metrics, recovery, and messages — one page, no hunting.</p></div><span class="tag">Coach · Client File</span></div>
     <div class="grid3" style="margin-bottom:14px">
       <div class="card"><span style="color:var(--muted);font-size:12px;font-weight:800">COMPLIANCE · 4 WEEKS</span><div class="big-num">86%</div><p style="color:var(--muted);font-size:13px;margin:4px 0 0">19 of 22 workouts completed · 1 moved, 2 missed</p></div>
-      <div class="card"><span style="color:var(--muted);font-size:12px;font-weight:800">BACK SQUAT · EST. 1RM</span><div class="big-num">217 <small style="font-size:16px;color:var(--muted)">lb</small></div><p style="color:var(--green);font-size:13px;margin:4px 0 0">↑ 12 lb in 8 weeks · Last: 185 × 5</p></div>
+      <div class="card"><span style="color:var(--muted);font-size:12px;font-weight:800">BACK SQUAT · EST. 1RM</span><div class="big-num">217 <small style="font-size:16px;color:var(--muted)">lb</small></div><p style="color:var(--green);font-size:13px;margin:4px 0 0">↑ 12 lb in 8 weeks · Last: 185 × 5</p><p style="color:var(--muted);font-size:12px;margin:2px 0 0">Estimated 1RM (Epley formula) — an estimate, not a tested max.</p></div>
       <div class="card"><span style="color:var(--muted);font-size:12px;font-weight:800">BODYWEIGHT · TODAY</span><div class="big-num">162.4 <small style="font-size:16px;color:var(--muted)">lb</small></div><p style="color:var(--muted);font-size:13px;margin:4px 0 0">Daily metric, first-class — not a hack. −3.1 lb / 4 weeks</p></div>
     </div>
     <div class="grid2">
       <div class="card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Recovery trend — Ready score</h3><div class="range-toggle" id="rangeToggle"><button data-days="14" class="active">14 days</button><button data-days="30">30 days</button><button data-days="90">90 days</button></div></div>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3>Recovery trend — Ready score</h3><div class="range-toggle" id="rangeToggle"><button type="button" data-days="14" class="active">14 days</button><button type="button" data-days="30">30 days</button><button type="button" data-days="90">90 days</button></div></div>
         <div class="chart-box" style="margin-top:12px"><svg id="recoveryChart" viewBox="0 0 520 170" width="100%" height="170" role="img" aria-label="Ready score trend chart"></svg><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span id="chartStart">14 nights ago</span><span>Baseline band 68–84 · Today 48 ↓</span><span>Today</span></div></div>
         <p style="font-size:13px;color:var(--muted);margin:10px 0 0" id="chartCaption">14-day view: two poor-sleep dips, both auto-scaled. Both next-day sessions completed — every adjustment and its outcome stays on the record.</p>
         <h3 style="margin-top:18px">Bodyweight</h3>
@@ -345,7 +346,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
           <div class="bubble client">🎥 Form-check video attached (0:18)<small>Maya · Sample attachment</small></div>
           <div class="bubble coach">Depth is good. Knees tracking well. Keep the −10% today.<small>Coach · Today 6:44 AM</small></div>
         </div>
-        <div style="display:flex;gap:8px;margin-top:12px"><input id="threadInput" style="flex:1;background:#0A141F;border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px" placeholder="Reply to Maya…" value="Perfect — log RPE on each set today."><button class="btn primary" id="threadSend">Send</button></div>
+        <div style="display:flex;gap:8px;margin-top:12px"><input id="threadInput" aria-label="Reply to Maya" style="flex:1;background:#0A141F;border:1px solid var(--line);border-radius:10px;color:#fff;padding:11px" placeholder="Reply to Maya…" value="Perfect — log RPE on each set today."><button type="button" class="btn primary" id="threadSend">Send</button></div>
         <div style="border-top:1px solid var(--line);margin-top:16px;padding-top:14px"><b style="font-size:14px">Payments</b><p style="color:var(--muted);font-size:13.5px;margin:5px 0 0">Stripe Connect · $180/mo · Next charge Nov 28 · <span style="color:var(--green);font-weight:800">Paid — Oct</span> · Export: CSV / JSON anytime (anti-walled-garden is a feature).</p></div>
       </div>
     </div>
@@ -367,9 +368,9 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
           <tr><td>Romanian Deadlift</td><td class="old">155 lb</td><td class="new">140 lb</td></tr>
           <tr><td>Leg Press</td><td class="old">270 lb</td><td class="new">245 lb</td></tr></table>
         </div>
-        <button class="btn ghost" id="whyBtn" style="width:100%">Why was this changed? ↓</button>
-        <div class="why" id="whyBox"><b style="color:#fff">In plain English:</b> HRV dropped 18% and sleep was 5h 12m — both well below your baseline. Training at full load on days like this is where missed reps and niggles cluster. Today keeps the pattern and the volume, just at 90% load. If you feel great after warm-up, tell your coach — they can restore the original loads.</div>
-        <div style="display:grid;gap:9px;margin-top:14px"><button class="btn primary" id="acceptScale" style="padding:14px">✓ Got it — start at scaled loads</button><button class="btn" id="talkCoach">Message coach about this</button><button class="btn primary" id="startWorkoutBtn" style="background:#fff;border-color:#fff;padding:14px">Start workout →</button></div>
+        <button type="button" class="btn ghost" id="whyBtn" style="width:100%">Why was this changed? ↓</button>
+        <div class="why" id="whyBox"><b style="color:#fff">In plain English:</b> HRV dropped 18% and sleep was 5h 12m — both well below your baseline. Your coach set this rule: when HRV and sleep are both well below your baseline, loads drop 10% and the pattern and volume stay. Today is that rule, applied — nothing more is being claimed. If you feel great after warm-up, tell your coach — they can restore the original loads. <b style="color:#fff">Feeling ill overrides all of this:</b> tell your coach and today becomes rest, not a scaled workout.</div>
+        <div style="display:grid;gap:9px;margin-top:14px"><button type="button" class="btn primary" id="acceptScale" style="padding:14px">✓ Got it — start at scaled loads</button><button type="button" class="btn" id="talkCoach">Message coach about this</button><button type="button" class="btn primary" id="startWorkoutBtn" style="background:#fff;border-color:#fff;padding:14px">Start workout →</button></div>
         <p id="todayStatus" style="text-align:center;font-size:13px;color:var(--green);font-weight:800;min-height:20px"></p>
       </div>
     </div></div></div>
@@ -382,15 +383,15 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
       <div class="phone-top"><span>9:47</span><span id="exCounter">EXERCISE 1 OF 4</span><span>●●●○</span></div>
       <div class="phone-body">
         <h3 id="exName">Back Squat</h3><p style="color:var(--muted);font-size:13px;margin:3px 0 10px" id="exPrescription">3 sets × 5 · Today 165 lb (scaled −10%) · Barbell</p>
-        <div class="video-box"><div><button class="play" id="videoPlay" aria-label="Play demo video placeholder">▶</button><b id="videoLabel" style="font-size:13.5px">Demo video — licensed library / coach upload</b><p style="color:var(--muted);font-size:12px;margin:4px 0 0">Placeholder area in demo · Licensed library / coach-uploaded video</p></div></div>
+        <div class="video-box"><div><button type="button" class="play" id="videoPlay" aria-label="Play demo video placeholder">▶</button><b id="videoLabel" style="font-size:13.5px">Demo video — licensed library / coach upload</b><p style="color:var(--muted);font-size:12px;margin:4px 0 0">Placeholder area in demo · Licensed library / coach-uploaded video</p></div></div>
         <div style="background:#132334;border-radius:12px;padding:11px;margin-top:12px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span style="font-size:13px"><b>Last:</b> <span id="lastPerf">185 × 5, 5, 4</span> · RPE 9</span><span style="font-size:13px;color:var(--green);font-weight:800" id="suggestPerf">Suggested: 165 lb today</span></div>
         <div id="setsContainer"></div>
-        <button class="btn primary" id="logSetBtn" style="width:100%;padding:14px;margin-top:6px">✓ Log set <span id="nextSetLabel">1</span> — two-tap logging</button>
-        <div class="timer" id="timerBox" style="display:none"><span style="font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:800">REST TIMER — AUTO-STARTED</span><br><b id="timerText">1:30</b><div class="timer-bar"><i id="timerBar"></i></div><div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap"><button class="btn small" id="timerPlus">+15s</button><button class="btn small" id="timerPause">Pause</button><button class="btn small" id="timerSkip">Skip rest →</button></div></div>
+        <button type="button" class="btn primary" id="logSetBtn" style="width:100%;padding:14px;margin-top:6px">✓ Log set <span id="nextSetLabel">1</span> — two-tap logging</button>
+        <div class="timer" id="timerBox" style="display:none"><span style="font-size:11px;letter-spacing:.07em;color:var(--muted);font-weight:800">REST TIMER — AUTO-STARTED</span><br><b id="timerText">1:30</b><div class="timer-bar"><i id="timerBar"></i></div><div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn small" id="timerPlus">+15s</button><button type="button" class="btn small" id="timerPause">Pause</button><button type="button" class="btn small" id="timerSkip">Skip rest →</button></div></div>
         <p style="font-weight:800;font-size:13px;margin:14px 0 0">How hard was that set? (RPE)</p>
-        <div class="rpe-row" id="rpeRow"><button data-rpe="6">6</button><button data-rpe="7">7</button><button data-rpe="8" class="active">8</button><button data-rpe="9">9</button><button data-rpe="10">10</button></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="btn" id="painBtn">⚑ Flag pain</button><button class="btn" id="nextExBtn">Next exercise →</button></div>
-        <p id="painStatus" style="display:none;background:var(--red-dim);color:#FF9A9A;border-radius:10px;padding:10px;font-size:13px;font-weight:700;margin-top:10px">Pain flagged — this lands in your coach's exceptions queue tomorrow morning, with this exercise attached.</p>
+        <div class="rpe-row" id="rpeRow"><button type="button" data-rpe="6">6</button><button type="button" data-rpe="7">7</button><button type="button" data-rpe="8" class="active">8</button><button type="button" data-rpe="9">9</button><button type="button" data-rpe="10">10</button></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button type="button" class="btn" id="painBtn">⚑ Flag pain</button><button type="button" class="btn" id="nextExBtn">Next exercise →</button></div>
+        <p id="painStatus" style="display:none;background:var(--red-dim);color:#FF9A9A;border-radius:10px;padding:10px;font-size:13px;font-weight:700;margin-top:10px">Pain flagged — your coach is notified <b>today</b> (same-day push to their exceptions queue, not tomorrow's batch), with this exercise attached. Your coach's standing guidance for a pain flag: stop this exercise for today — swap or end the session — and if it's chest pain, radiating numbness, or sharp joint pain, stop training and seek care.</p>
         <p id="logStatus" style="text-align:center;color:var(--green);font-weight:800;font-size:13px;min-height:19px"></p>
       </div>
     </div></div></div>
@@ -405,18 +406,18 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <h3>Today's check-in</h3><p style="color:var(--muted);font-size:13px;margin:4px 0 4px"><span id="checkProgressText">0 of 4 done</span> · Takes ~20 seconds</p>
         <div class="progress" style="margin-bottom:8px"><i id="checkBar" style="width:0%"></i></div>
 
-        <div class="habit" data-habit><div class="habit-head"><b>😴 Sleep last night</b><span class="pill green habit-done" style="display:none">DONE</span></div><p style="margin:8px 0 2px;font-size:22px;font-family:Sora"><span class="sleepVal">7.5</span> <small style="font-size:13px;color:var(--muted)">hours</small></p><input type="range" class="sleepRange" min="4" max="10" step="0.5" value="7.5"><div class="seg"><button class="habit-confirm">Confirm sleep</button></div></div>
+        <div class="habit" data-habit><div class="habit-head"><b>😴 Sleep last night</b><span class="pill green habit-done" style="display:none">DONE</span></div><p style="margin:8px 0 2px;font-size:22px;font-family:Sora"><span class="sleepVal">7.5</span> <small style="font-size:13px;color:var(--muted)">hours</small></p><input type="range" class="sleepRange" aria-label="Sleep last night, hours" min="4" max="10" step="0.5" value="7.5"><div class="seg"><button type="button" class="habit-confirm">Confirm sleep</button></div></div>
 
-        <div class="habit" data-habit><div class="habit-head"><b>🥩 Protein target</b><span class="pill green habit-done" style="display:none">DONE</span></div><div class="seg seg-choice"><button>Missed</button><button class="active">Close</button><button>Hit 145g ✓</button></div><div class="seg"><button class="habit-confirm">Confirm protein</button></div></div>
+        <div class="habit" data-habit><div class="habit-head"><b>🥩 Protein target</b><span class="pill green habit-done" style="display:none">DONE</span></div><div class="seg seg-choice"><button type="button">Missed</button><button type="button" class="active">Close</button><button type="button">Hit 145g ✓</button></div><div class="seg"><button type="button" class="habit-confirm">Confirm protein</button></div></div>
 
-        <div class="habit" data-habit><div class="habit-head"><b>👟 Steps</b><span class="pill green habit-done" style="display:none">DONE</span></div><p style="color:var(--muted2);font-size:13.5px;margin:6px 0 0">Synced from phone: <b style="color:#fff">8,240</b> / 10,000 goal</p><div class="seg"><button class="habit-confirm">Confirm steps</button></div></div>
+        <div class="habit" data-habit><div class="habit-head"><b>👟 Steps</b><span class="pill green habit-done" style="display:none">DONE</span></div><p style="color:var(--muted2);font-size:13.5px;margin:6px 0 0">Synced from phone: <b style="color:#fff">8,240</b> / 10,000 goal</p><div class="seg"><button type="button" class="habit-confirm">Confirm steps</button></div></div>
 
-        <div class="habit" data-habit><div class="habit-head"><b>💪 Soreness</b><span class="pill green habit-done" style="display:none">DONE</span></div><div class="seg seg-choice" id="sorenessSeg"><button>None</button><button class="active">Mild</button><button>Moderate</button><button>High</button></div><div class="seg"><button class="habit-confirm">Confirm soreness</button></div></div>
+        <div class="habit" data-habit><div class="habit-head"><b>💪 Soreness</b><span class="pill green habit-done" style="display:none">DONE</span></div><div class="seg seg-choice" id="sorenessSeg"><button type="button">None</button><button type="button" class="active">Mild</button><button type="button">Moderate</button><button type="button">High</button></div><div class="seg"><button type="button" class="habit-confirm">Confirm soreness</button></div></div>
 
-        <button class="btn" id="voiceBtn" style="width:100%;padding:14px;margin-top:6px">🎙 Voice check-in — tap to record (15 sec)</button>
+        <button type="button" class="btn" id="voiceBtn" style="width:100%;padding:14px;margin-top:6px">🎙 Voice check-in — tap to record (15 sec)</button>
         <div id="voiceBox" style="display:none;background:#132334;border-radius:12px;padding:12px;margin-top:10px;font-size:13.5px"><b id="voiceStatus">● Recording… 0:03</b><p id="voiceTranscript" style="display:none;color:var(--muted2);margin:6px 0 0">“Legs feel good after the scaled session. Knee was fine on leg press. Sleep was short because of travel — early night tonight.”<br><span style="color:var(--green);font-weight:800">→ Structured for coach: Sleep: travel · Knee: OK · Energy: normal</span></p></div>
 
-        <button class="btn primary" id="submitCheckin" style="width:100%;padding:15px;margin-top:14px">Submit check-in</button>
+        <button type="button" class="btn primary" id="submitCheckin" style="width:100%;padding:15px;margin-top:14px">Submit check-in</button>
         <p id="checkinStatus" style="text-align:center;color:var(--green);font-weight:800;font-size:13.5px;min-height:20px"></p>
       </div>
     </div></div></div>
@@ -426,6 +427,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
   <section class="stage-panel" data-panel="6">
     <div class="panel-head"><div><h2>Form Check — AI Video Analysis</h2><p>The client films a set on her phone — or the coach uploads one from an in-person session. Either way it gets analyzed: pose tracking reads every rep — joint angles, bar speed, bar path — scores it, and writes the summary. <b style="color:#fff">The coach approves the cues before the client sees a word of it.</b></p></div><span class="tag">Client + Coach · AI Form Check</span></div>
 
+    <div class="card" style="margin-bottom:14px;border-color:#1E4A3A"><b style="font-size:14px">📐 Film this lift — Lat Pulldown: FRONT or FRONT-45°</b><p style="color:var(--muted2);font-size:13.5px;margin:5px 0 0">Per-exercise camera matrix: the pulldown is assessed from the <b style="color:#fff">front</b> — grip width and bar tilt are invisible side-on. Camera level at chest height, 6–8 ft away, whole body + full bar travel in frame. The app checks the detected angle against this exercise's required angle before analysing; a side-on pulldown clip is flagged “refilm from the front,” not graded anyway. Squat and deadlift use different angles (side-on / side-45°) — the guidance is per exercise, never one angle for all lifts.</p></div>
     <div class="grid2">
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b>▶ Maya Rivera — Lat Pulldown · Set 2</b><span class="pill green">4 reps detected</span></div>
@@ -446,6 +448,13 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
               <path d="M 196 74 A 26 26 0 0 1 176 62" fill="none" stroke="#FFC24B" stroke-width="2"/>
               <path d="M 150 44 Q 120 90 138 138" fill="none" stroke="#35D99A" stroke-width="2" stroke-dasharray="4 4" opacity=".7"/>
             </g>
+            <g id="fcGhostG" style="display:none" opacity=".45">
+              <polyline points="206,52 182,80 168,40" fill="none" stroke="#FFC24B" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <polyline points="206,52 184,88 204,124" fill="none" stroke="#FFC24B" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <polyline points="184,88 140,92 136,146" fill="none" stroke="#FFC24B" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <polyline points="136,146 134,192 146,228" fill="none" stroke="#FFC24B" stroke-width="2.5" stroke-dasharray="5 3"/>
+              <circle cx="206" cy="52" r="4" fill="#FFC24B"/><circle cx="184" cy="88" r="4" fill="#FFC24B"/><circle cx="204" cy="124" r="4" fill="#FFC24B"/>
+            </g>
             <circle cx="182" cy="34" r="11" fill="#31465F"/>
             <path d="M 168 60 Q 176 88 172 92 L 128 96 Q 122 70 140 52 Q 158 40 168 60" fill="#31465F"/>
             <path d="M 128 96 L 196 128 L 190 152 L 120 150 Z" fill="#22344A"/>
@@ -454,31 +463,47 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
           </svg>
           <span class="pill" style="position:absolute;top:10px;left:10px;background:rgba(8,13,18,.85)">Elbow 61°</span>
           <span class="pill" style="position:absolute;top:10px;right:10px;background:rgba(8,13,18,.85)">Torso 118°</span>
-          <span class="pill" style="position:absolute;bottom:10px;left:10px;background:rgba(8,13,18,.85)">↓ Pull 0.65 m/s</span>
-          <span class="pill" style="position:absolute;bottom:10px;right:10px;background:rgba(8,13,18,.85)">↑ Return 0.19 m/s</span>
+          <span class="pill" style="position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--amber);color:#1D1300">SAMPLE — SIMULATED</span><span class="pill" style="position:absolute;bottom:10px;left:10px;background:rgba(8,13,18,.85)">↓ Pull 0.7 m/s</span>
+          <span class="pill" style="position:absolute;bottom:10px;right:10px;background:rgba(8,13,18,.85)">↑ Return 0.2 m/s</span>
         </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill green">● Calibrated — height 5′6″ + in-frame reference (cable stack) · camera level ✓</span><span class="pill">Distances in inches · speeds rounded to 0.1 m/s</span><span class="pill" style="color:var(--amber);border-color:var(--amber)">All numbers are estimates from video</span></div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><span class="pill">Rep scores</span><span class="pill green">96</span><span class="pill green">92</span><span class="pill green">96</span><span class="pill" style="color:var(--amber);border-color:var(--amber)">88</span></div>
         <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Sample frame — pose tracking simulated for this demo. The real build runs pose estimation (33 body landmarks) on the recorded set; nothing is live-streamed.</p>
+        <div style="overflow-x:auto;margin-top:12px"><table class="pricing" style="font-size:12.5px" aria-label="Per-rep measurements, lat pulldown set 2"><tr><th>Rep</th><th>Bar travel</th><th>Top speed</th><th>Avg speed</th><th>Elbow · bottom</th><th>Elbow · top</th><th>Torso lean</th><th>Checks</th></tr>
+        <tr><td>1</td><td>21.5 in</td><td>0.7 m/s</td><td>0.5 m/s</td><td>61°</td><td>168°</td><td>118°</td><td><span class="pill green">7 pass · 1 fix</span></td></tr>
+        <tr><td>2</td><td>21.0 in</td><td>0.7 m/s</td><td>0.4 m/s</td><td>63°</td><td>166°</td><td>117°</td><td><span class="pill green">7 pass · 1 fix</span></td></tr>
+        <tr><td>3</td><td>21.5 in</td><td>0.6 m/s</td><td>0.4 m/s</td><td>62°</td><td>167°</td><td>118°</td><td><span class="pill green">7 pass · 1 fix</span></td></tr>
+        <tr><td>4</td><td>20.5 in</td><td>0.6 m/s</td><td>0.4 m/s</td><td>65°</td><td>165°</td><td>116°</td><td><span class="pill" style="color:var(--amber);border-color:var(--amber)">6 pass · 1 watch · 1 fix</span></td></tr>
+        <tr><td colspan="8" style="color:var(--muted2)"><b style="color:#fff">Speed loss, rep 1 → rep 4: −14%</b> on pull speed — shown as tempo / consistency feedback only. Bar speed from phone video is <b>not</b> used to set loads or readiness until it is validated against a reference device.</td></tr></table></div>
+        <div style="background:#141C26;border:1px dashed var(--line);border-radius:12px;padding:11px;margin-top:12px"><span style="font-size:11px;color:var(--muted);font-weight:800">BAR PATH — NOT SCORED · SUPPRESSED</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted)">From a front camera, bar path toward/away from the body can't be read honestly, so the app prints nothing instead of guessing. Filming side-45° would unlock it. Suppressing a number <i>is</i> the feature.</p></div>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">AI summary — draft for coach</h3><span class="pill green">Form score 93 / 100</span></div>
-        <p style="color:var(--muted2);font-size:14px;margin:10px 0 0">Clean, controlled pull on all 4 reps — full stretch at the top, no swinging. Two things repeated on <b style="color:#fff">every rep</b>, so they're habits, not accidents:</p>
-        <ul style="margin:10px 0 0;padding-left:18px;color:var(--muted2);font-size:14px">
-          <li><b style="color:#fff">Narrow the grip — wrists over elbows.</b> Grip is ~2 in too wide; forearms angle out at the bottom of every rep.</li>
-          <li><b style="color:#fff">Even the hands.</b> Bar tilts 2.3 cm left at the top — left side is leading the return.</li>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">AI summary — draft for coach</h3><span class="pill green">Checks: 6 pass · 1 watch · 1 fix</span></div><p style="font-size:12px;color:var(--muted);margin:6px 0 0">Session consistency score 93/100 — a consistency score, <b>not</b> a validated form grade (validation study is a launch gate — see spec). Checks graded against <b style="color:var(--muted2)">Pulldown Checks v1.0</b>, coach-editable per client. <span style="color:var(--muted2)">Summary text is editable — click it. Each cue can be deleted.</span></p>
+        <p id="fcSummary" contenteditable="true" aria-label="AI summary, editable by the coach" style="color:var(--muted2);font-size:14px;margin:10px 0 0;border:1px dashed var(--line);border-radius:10px;padding:9px">Clean, controlled pull on all 4 reps — full stretch at the top, no swinging. Two things repeated on <b style="color:#fff">every rep</b>, so they're habits, not accidents:</p>
+        <ul id="fcCues" style="margin:10px 0 0;padding-left:18px;color:var(--muted2);font-size:14px">
+          <li style="margin:6px 0"><b style="color:#fff">Narrow the grip — wrists over elbows.</b> Grip looks about two finger-widths too wide; forearms angle out at the bottom of every rep.<br><span style="color:var(--muted)">Feel: lats load first, forearms stay quiet — if your arms take over, it's still too wide.</span> <button type="button" class="btn small fc-cue-del" aria-label="Delete cue: narrow the grip">✕ Delete cue</button></li>
+          <li style="margin:6px 0"><b style="color:#fff">Even the hands.</b> Bar tilts ≈2 cm left at the top (estimate) — left side is leading the return.<br><span style="color:var(--muted)">Feel: both hands pull as one — same pressure, same speed, all the way down.</span> <button type="button" class="btn small fc-cue-del" aria-label="Delete cue: even the hands">✕ Delete cue</button></li>
         </ul>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Every cue pairs the fix with what it should <b style="color:var(--muted2)">feel</b> like, plus a short lesson — the camera sees shape, not flex, so the client's own feel check is part of every analysis.</p>
+        <div style="margin-top:12px"><span style="font-size:11px;color:var(--muted);font-weight:800">CHECKS — PULLDOWN CHECKS v1.0 (LEAD OUTPUT)</span><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="pill green">✓ Full stretch at top</span><span class="pill green">✓ Torso lean stable</span><span class="pill green">✓ Bar to upper chest</span><span class="pill green">✓ Controlled return</span><span class="pill green">✓ Elbow path</span><span class="pill green">✓ No swing</span><span class="pill" style="color:var(--amber);border-color:var(--amber)">◐ Hands even — watch</span><span class="pill red">✕ Grip width — fix</span></div></div>
         <div class="grid3" style="margin-top:12px">
-          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">PHASE SCORES</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">Pull 96 · Bottom 92<br>Return 96 · Top 88</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">PHASE SCORES</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">Pull 94 · Bottom 90<br>Return 91 · Top 86</p></div>
           <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">TEMPO</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">1.8s pull · 0.9s hold<br>2.4s return</p></div>
-          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">BAR TILT</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">2.3 cm left<br>at top position</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">BAR TILT</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">≈2 cm left (est.)<br>at top position</p></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
-          <button class="btn primary" id="fcSend">Approve &amp; send cues to Maya</button>
-          <button class="btn" id="fcOverlay">Hide tracking overlay</button>
+          <button type="button" class="btn primary" id="fcSend">Approve &amp; send cues to Maya</button>
+          <button type="button" class="btn" id="fcOverlay">Hide tracking overlay</button>
+          <button type="button" class="btn" id="fcGhost">Show reference-rep overlay</button>
+        </div>
+        <div class="grid3" style="margin-top:12px">
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">ANNOTATED VIDEO</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">Coach drawn on the clip — lines, joint dots, bar path, live check panel. Exported as MP4, same length as her set.<br><b style="color:var(--muted2)">Printed on the export itself:</b> “Estimated from video — reviewed by your coach · Not medical advice.”</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">REFERENCE-REP COMPARE</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">A semi-transparent overlay of <b style="color:#fff">her coach's own filmed reference rep</b> for Maya (coach-owned — never a generic “perfect” body), phase-aligned at the top and bottom of the rep, so the grip difference is visible frame by frame.</p></div>
+          <div style="background:#0B1622;border-radius:12px;padding:11px"><span style="font-size:11px;color:var(--muted);font-weight:800">1-PAGE REPORT</span><p style="margin:4px 0 0;font-size:13px;color:var(--muted2)">PDF with the per-rep table — bar travel in inches (calibrated), speed lost first rep → last — her checks, 2 strong points, 1 fix, rule-set version (Pulldown Checks v1.0).<br><b style="color:var(--muted2)">Printed on the report itself:</b> “Estimated from video — reviewed by your coach · Not medical advice.” No medical claims.</p></div>
         </div>
         <p id="fcStatus" style="color:var(--green);font-weight:800;font-size:13.5px;min-height:20px;margin:10px 0 0"></p>
-        <p style="font-size:12.5px;color:var(--muted);margin:2px 0 0">The AI drafts; the coach decides. Nothing reaches the client until the coach approves it — and a low score files itself into the coach's Morning Exceptions.</p>
+        <p style="font-size:12.5px;color:var(--muted2);margin:8px 0 0"><b style="color:#fff">Approving sends all of it:</b> ☑ edited cues &nbsp;☑ annotated MP4 &nbsp;☑ reference-rep compare &nbsp;☑ 1-page PDF — the coach approves the outputs, not just the text.</p><p style="font-size:12.5px;color:var(--muted);margin:2px 0 0">The AI drafts; the coach decides. Nothing reaches the client until the coach approves it — and a low score files itself into the coach's Morning Exceptions.</p>
       </div>
     </div>
   </section>
@@ -488,11 +513,11 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     <div class="panel-head"><div><h2>Pricing &amp; V1 Scope</h2><p>Flat pricing is the business wedge. Scope discipline is how v1 ships at all.</p></div><span class="tag">Pricing · The Simple Version</span></div>
 
     <div class="card slider-card" style="margin-bottom:14px">
-      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h3>Try it: how many active clients do you coach?</h3><div class="price-toggle"><span style="font-size:13px;color:var(--muted);font-weight:800">OUR BILLING:</span><button class="btn small primary" id="billMonthly">Monthly $49</button><button class="btn small" id="billAnnual">Annual $39/mo</button></div></div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center"><h3>Try it: how many active clients do you coach?</h3><div class="price-toggle"><span style="font-size:13px;color:var(--muted);font-weight:800">OUR BILLING:</span><button type="button" class="btn small primary" id="billMonthly">Monthly $49</button><button type="button" class="btn small" id="billAnnual">Annual $39/mo</button></div></div>
       <p style="margin:14px 0 4px"><span class="big-num" id="clientCountLabel">20</span> <span style="color:var(--muted)">active clients</span></p>
       <input type="range" id="clientSlider" min="1" max="80" value="20" aria-label="Number of active clients">
       <div class="grid3" style="margin-top:12px">
-        <div style="background:#0B1622;border-radius:12px;padding:13px"><span style="font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.05em">TYPICAL PER-CLIENT PRICING</span><div class="big-num" id="tcPrice">$58<span style="font-size:15px;color:var(--muted)">/mo</span></div><p style="font-size:12.5px;color:var(--muted);margin:2px 0 0" id="tcTierLabel">Up to 20 clients</p></div>
+        <div style="background:#0B1622;border-radius:12px;padding:13px"><span style="font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.05em">TRUECOACH — PER-CLIENT PRICING</span><div class="big-num" id="tcPrice">$58<span style="font-size:15px;color:var(--muted)">/mo</span></div><p style="font-size:12.5px;color:var(--muted);margin:2px 0 0" id="tcTierLabel">Up to 20 clients</p></div>
         <div style="background:var(--green-dim);border-radius:12px;padding:13px"><span style="font-size:11px;color:var(--green);font-weight:800;letter-spacing:.05em">READYCOACH — FLAT</span><div class="big-num" id="ourPrice">$49<span style="font-size:15px;color:var(--muted)">/mo</span></div><p style="font-size:12.5px;color:var(--muted2);margin:2px 0 0">Unlimited clients · All core features · 30-day trial</p></div>
         <div style="background:#0B1622;border-radius:12px;padding:13px"><span style="font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.05em">YOU SAVE</span><div class="big-num" id="savePrice">$108<span style="font-size:15px;color:var(--muted)">/yr</span></div><p style="font-size:12.5px;color:var(--muted);margin:2px 0 0" id="saveLabel">And it never jumps when you add client #21.</p></div>
       </div>
@@ -501,8 +526,8 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
     <div class="card" style="margin-bottom:14px;overflow-x:auto">
       <table class="pricing"><tr><th>Platform</th><th>5 clients</th><th>20 clients</th><th>50 clients</th><th>51+ clients</th></tr>
       <tr><td><b>Typical per-client pricing</b> (tiered, billed annually)</td><td>~$26/mo</td><td>~$58/mo</td><td>~$137/mo</td><td>Custom / enterprise</td></tr>
-      <tr class="ours-row"><td>ReadyCoach (working title)</td><td>$49/mo</td><td>$49/mo</td><td>$49/mo</td><td>$49/mo — unlimited</td></tr></table>
-      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Honest note: at 5 clients, typical per-client pricing is cheaper. Past 5 clients, flat is already cheaper — and a coach growing from 20 → 50 clients on per-client tiers pays ~$948/yr more just for succeeding. Metered pass-throughs only here: Stripe processing, excess video storage, AI voice minutes beyond allowance.</p>
+      <tr class="ours-row"><td>This product — flat (working title; see header note)</td><td>$49/mo</td><td>$49/mo</td><td>$49/mo</td><td>$49/mo — unlimited</td></tr></table>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Comparison: TrueCoach published tier pricing, checked Oct 2026 — re-check quarterly; figures rounded. Built for coaches with <b style="color:var(--muted2)">15+ clients</b> — below that, per-client pricing is usually the better deal and we say so. Video allowance, stated plainly: Form Check video processing/storage included up to the plan allowance; excess video storage is the only metered extra, priced at cost.</p><p style="font-size:12.5px;color:var(--muted);margin:10px 0 0">Honest note: at 5 clients, typical per-client pricing is cheaper. Past 5 clients, flat is already cheaper — and a coach growing from 20 → 50 clients on per-client tiers pays ~$948/yr more just for succeeding. Metered pass-throughs only here: Stripe processing, excess video storage, AI voice minutes beyond allowance.</p>
     </div>
 
     <div class="grid2 scope">
@@ -516,7 +541,7 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <li><b style="color:#fff">Stripe Connect payments</b> + dunning</li>
         <li><b style="color:#fff">Export everything</b> — CSV / JSON, no walled garden</li>
         <li><b style="color:#fff">Exercise library</b> — 150–200 core + coach uploads (licensed, not copied)</li>
-        <li><b style="color:#fff">Form Check (AI video)</b> — client or coach uploads a set; pose tracking scores every rep (angles, bar speed, tempo) and drafts the summary — coach approves the cues before the client sees them</li>
+        <li><b style="color:#fff">Form Check (AI video)</b> — client or coach uploads a set; pose tracking reads every rep (angles, bar speed as tempo/consistency feedback, per-check pass/watch/fix against named, coach-editable rule sets, calibrated distances in inches) and drafts the summary, the annotated MP4, the coach-owned reference-rep compare and a 1-page PDF report — coach approves all of it before the client sees any of it</li>
       </ul></div>
       <div class="card"><h3 style="color:var(--amber)">What's NOT in v1 — on purpose</h3><ul>
         <li><b style="color:#fff">No meal plans / food database</b> — macro targets + MyFitnessPal / Cronometer link only</li>
@@ -530,9 +555,15 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
       <div style="background:var(--amber-dim);border-radius:12px;padding:12px;margin-top:10px"><b style="color:var(--amber);font-size:13.5px">Where this goes next:</b><p style="font-size:13px;color:var(--muted2);margin:4px 0 0">This starts as a 30-day pilot with a small group of coaches — real clients, real feedback, nothing polished for its own sake. The pricing above is the pilot offer; final pricing gets set with the coaches who run the pilot, not handed down to them.</p></div>
       </div>
     </div>
-  </section>
+    <div class="card" style="margin-top:14px;border-color:var(--green);background:var(--green-dim);text-align:center;padding:24px">
+      <h3 style="font-size:20px">Coaching 15+ clients? Run it with real clients for 30 days.</h3>
+      <p style="color:var(--muted2);font-size:14px;margin:8px auto 14px;max-width:560px">The pilot is the product test: 5–10 coaches, real clients, founding pricing, and your top templates imported for you before day one. This demo is a walk-through of the design — the pilot is where the built product gets proven.</p>
+      <button type="button" class="btn primary" id="pilotApply" style="padding:14px 22px;font-size:15px">Apply for the 30-day pilot</button>
+      <p id="pilotStatus" style="color:var(--green);font-weight:800;font-size:13.5px;min-height:20px;margin:10px 0 0"></p>
+    </div>
+</section>
 
-  <div class="walk-nav"><button class="btn" id="backBtn">← Back</button><span style="align-self:center;color:var(--muted);font-size:13px;font-weight:700" id="navHint">Use Next to walk the whole story in order</span><button class="btn primary" id="nextBtn">Next step →</button></div>
+  <div class="walk-nav"><button type="button" class="btn" id="backBtn">← Back</button><span style="align-self:center;color:var(--muted);font-size:13px;font-weight:700" id="navHint">Use Next to walk the whole story in order</span><button type="button" class="btn primary" id="nextBtn">Next step →</button></div>
   <p class="foot-note">ReadyCoach — walk-through demo. All people, scores, and workouts are sample content created for this demo. Comparison prices are typical per-client tier figures, rounded, shown for illustration.</p>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -545,16 +576,16 @@ var steps=[
  {title:"THE WEDGE — the client's workout already changed",text:"Maya slept 5h 12m, HRV is <b>−18% vs her own 14-night baseline</b>, Ready is 48. Her coach's rule scaled today <b>−10%</b> before she opened the app — original vs adjusted, side by side, with a plain-English why.",label:"Client: Today (Recovery)"},
  {title:"Logging that respects a person mid-workout",text:"<b>Last: 185 × 5</b> is pre-filled, the suggestion is today's scaled load, logging a set <b>auto-starts the rest timer</b>, and RPE / pain are one tap. Try it: log a set and watch the timer.",label:"Client: Workout Logging"},
  {title:"Check-in in 20 seconds, not a form from 2014",text:"Sleep, protein, steps, soreness — big taps, no typing. The <b>voice check-in</b> lands structured in the coach's queue. Confirm all four habits, then submit.",label:"Client: Habits & Check-in"},
- {title:"NEW · Form Check — the set films itself, the AI reads every rep",text:"Maya films a set on her phone — or her coach uploads one from their session. Pose tracking reads <b>33 body landmarks</b> — elbow angle <b>61°</b>, bar speed <b>0.65 m/s</b>, bar tilt, tempo — scores each rep and writes the summary with cues: <b>“narrow the grip, wrists over elbows.”</b> It lands as a <b>draft</b>: her coach approves it before Maya sees a word. Try approving the cues.",label:"AI: Form Check"},
+ {title:"NEW · Form Check — the set films itself, the AI reads every rep",text:"Maya films a set on her phone — or her coach uploads one from their session. Pose tracking reads <b>33 body landmarks</b> — elbow angle <b>61°</b>, bar speed <b>0.7 m/s</b>, bar tilt, tempo — scores each rep and writes the summary with cues: <b>“narrow the grip, wrists over elbows.”</b> It lands as a <b>draft</b>: her coach approves it before Maya sees a word. Try approving the cues.",label:"AI: Form Check"},
  {title:"Flat pricing + a scope that can actually ship",text:"Drag the client slider: a typical per-client bill <b>jumps the moment you add client #6 — and again at #21</b>. Ours doesn't move. Below it, exactly what's in v1 — and what was deliberately left out.",label:"Pricing & V1 Scope"}
 ];
 var current=0, mode='guided';
 var pills=document.getElementById('stepPills');
-steps.forEach(function(s,i){var b=document.createElement('button');b.className='step-pill'+(i===0?' active':'');b.innerHTML='<i>'+(i+1)+'</i>'+s.label;b.onclick=function(){showStep(i)};pills.appendChild(b)});
+steps.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='step-pill'+(i===0?' active':'');b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0?'true':'false');b.innerHTML='<i>'+(i+1)+'</i>'+s.label;b.onclick=function(){showStep(i)};pills.appendChild(b)});
 function showStep(n){
  current=Math.max(0,Math.min(steps.length-1,n));
  document.querySelectorAll('.stage-panel').forEach(function(p){p.classList.toggle('active',+p.dataset.panel===current)});
- document.querySelectorAll('.step-pill').forEach(function(p,i){p.classList.toggle('active',i===current);p.classList.toggle('done',i<current)});
+ document.querySelectorAll('.step-pill').forEach(function(p,i){p.classList.toggle('active',i===current);p.classList.toggle('done',i<current);p.setAttribute('aria-selected',i===current?'true':'false')});
  document.getElementById('narrNum').textContent=current+1;
  document.getElementById('narrTitle').textContent=steps[current].title;
  document.getElementById('narrText').innerHTML=steps[current].text;
@@ -569,12 +600,21 @@ document.getElementById('nextBtn').onclick=function(){showStep(current===steps.l
 document.getElementById('backBtn').onclick=function(){showStep(current-1)};
 document.getElementById('modeGuided').onclick=function(){mode='guided';this.classList.add('active');document.getElementById('modeExplore').classList.remove('active');document.getElementById('narrationBox').style.display='flex';document.getElementById('navHint').textContent='Use Next to walk the whole story in order';toast('Guided mode — follow the numbered steps')};
 document.getElementById('modeExplore').onclick=function(){mode='explore';this.classList.add('active');document.getElementById('modeGuided').classList.remove('active');document.getElementById('narrationBox').style.display='none';document.getElementById('navHint').textContent='Free explore — jump to any screen with the tabs above';toast('Free explore — tap any tab to jump screens')};
+window.addEventListener('error',function(){var t=document.getElementById('toast');if(t){t.textContent='Something broke in this demo — please reload the page.';t.classList.add('show');}});
 var toastTimer; function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2800)}
+
+/* Pilot CTAs */
+function pilotGo(){showStep(7);setTimeout(function(){var st=document.getElementById('pilotStatus');if(st)st.textContent='';var b=document.getElementById('pilotApply');if(b)b.focus();},60)}
+document.getElementById('pilotCtaHeader').onclick=pilotGo;
+document.getElementById('pilotApply').onclick=function(){this.disabled=true;this.textContent='✓ Application started (demo)';document.getElementById('pilotStatus').textContent='Demo only — in the live product this opens the pilot application: coach details, client count, and migration of your top templates.';toast('Pilot application started (demo)')};
 
 /* Form Check */
 var fcOverlayOn=true;
 document.getElementById('fcOverlay').onclick=function(){fcOverlayOn=!fcOverlayOn;document.getElementById('fcOverlayG').style.display=fcOverlayOn?'':'none';this.textContent=fcOverlayOn?'Hide tracking overlay':'Show tracking overlay';toast(fcOverlayOn?'Tracking overlay on — 33 landmarks':'Overlay off — raw video')};
-document.getElementById('fcSend').onclick=function(){this.disabled=true;this.textContent='✓ Cues sent to Maya';document.getElementById('fcStatus').textContent='Sent — Maya sees the 2 cues pinned to this workout, with the scored video.';toast('Form cues sent to Maya')};
+document.querySelectorAll('.fc-cue-del').forEach(function(b){b.onclick=function(){var li=b.closest('li');li.remove();toast('Cue deleted — the coach, not the AI, has the final word')}});
+document.getElementById('fcSend').onclick=function(){this.disabled=true;this.textContent='✓ Cues + outputs sent to Maya';var n=document.querySelectorAll('#fcCues li').length;document.getElementById('fcStatus').textContent='Sent — Maya sees the '+n+' cue(s) you approved, pinned to this workout, with the annotated MP4, the reference-rep compare and the 1-page PDF.';toast('Form Check approved — cues, MP4 and PDF sent to Maya')};
+var fcGhostOn=false;
+document.getElementById('fcGhost').onclick=function(){fcGhostOn=!fcGhostOn;document.getElementById('fcGhostG').style.display=fcGhostOn?'':'none';this.textContent=fcGhostOn?'Hide reference-rep overlay':'Show reference-rep overlay';toast(fcGhostOn?'Reference rep on — coach\'s filmed reference for Maya, phase-aligned over hers':'Reference rep off')};
 
 /* Exceptions */
 var resolvedCount=0;
@@ -607,7 +647,7 @@ var clientData={
 };
 var library=[{n:"Hack Squat",s:"Quads · Machine"},{n:"Hip Thrust",s:"Glutes · Barbell"},{n:"Cable Kickback",s:"Glutes · Cable"},{n:"Seated Calf Raise",s:"Calves · Machine"},{n:"Dead Bug",s:"Core · Bodyweight"}];
 var libEl=document.getElementById('libraryList');
-library.forEach(function(ex){var d=document.createElement('div');d.className='lib-item';d.innerHTML='<div><b>'+ex.n+'</b><span>'+ex.s+'</span></div>';var b=document.createElement('button');b.className='btn small primary';b.textContent='+ Add';b.onclick=function(){addExercise(ex.n)};d.appendChild(b);libEl.appendChild(d)});
+library.forEach(function(ex){var d=document.createElement('div');d.className='lib-item';d.innerHTML='<div><b>'+ex.n+'</b><span>'+ex.s+'</span></div>';var b=document.createElement('button');b.type='button';b.className='btn small primary';b.textContent='+ Add';b.onclick=function(){addExercise(ex.n)};d.appendChild(b);libEl.appendChild(d)});
 var weekDays=[["Mon","Upper A"],["Tue","Lower A"],["Wed","Rest"],["Thu","Upper B"],["Fri","Lower B"],["Sat","Zone 2"],["Sun","Rest"]];
 var weekEl=document.getElementById('weekGrid'), selectedDay=1;
 weekDays.forEach(function(d,i){var el=document.createElement('div');el.className='day'+(d[1]==='Rest'?' rest':'')+(i===selectedDay?' selected':'');el.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span>';el.onclick=function(){selectedDay=i;document.querySelectorAll('.day').forEach(function(x,j){x.classList.toggle('selected',j===i)});document.getElementById('dayTitle').textContent=d[0]+' — '+d[1]+(d[1]==='Rest'?' (no workout)':' session');toast('Selected '+d[0]+' — '+d[1]+'. Add exercises from the library to build this day.')};weekEl.appendChild(el)});
@@ -616,7 +656,7 @@ function renderExercises(){
  var wrap=document.getElementById('exerciseList');wrap.innerHTML='';document.getElementById('scaleNote').textContent=clientData[currentClient].scale;
  clientData[currentClient].ex.forEach(function(ex,idx){
   var div=document.createElement('div');div.className='exercise';
-  div.innerHTML='<div class="exercise-top"><h4>'+ex.name+'</h4><span class="type-tag">'+ex.type+'</span></div><div class="load-grid"><div class="load-box"><span>Last performance</span><b>'+ex.last+'</b></div><div class="load-box"><span>Est. 1RM · Context</span><b>'+ex.rm+'</b><div style="font-size:12px;color:var(--muted)">'+ex.pct+'</div></div><div class="load-box suggest"><span>Suggested load today</span><b>'+(ex.sug?ex.sug+' lb':'—')+'</b><div style="font-size:12px;color:var(--muted2)">'+ex.note+'</div></div></div>'+(ex.sug?'<div class="load-controls"><span style="font-size:13px;color:var(--muted);font-weight:800">ADJUST:</span><button data-d="-5">−5</button><b class="load-val">'+ex.sug+' lb</b><button data-d="5">+5</button><button class="rm-ex" style="width:auto;padding:0 10px;margin-left:auto">Remove</button></div>':'<div class="load-controls"><button class="rm-ex" style="width:auto;padding:0 10px">Remove</button></div>');
+  div.innerHTML='<div class="exercise-top"><h4>'+ex.name+'</h4><span class="type-tag">'+ex.type+'</span></div><div class="load-grid"><div class="load-box"><span>Last performance</span><b>'+ex.last+'</b></div><div class="load-box"><span>Est. 1RM · Context</span><b>'+ex.rm+'</b><div style="font-size:12px;color:var(--muted)">'+ex.pct+'</div></div><div class="load-box suggest"><span>Suggested load today</span><b>'+(ex.sug?ex.sug+' lb':'—')+'</b><div style="font-size:12px;color:var(--muted2)">'+ex.note+'</div></div></div>'+(ex.sug?'<div class="load-controls"><span style="font-size:13px;color:var(--muted);font-weight:800">ADJUST:</span><button type="button" data-d="-5">−5</button><b class="load-val">'+ex.sug+' lb</b><button type="button" data-d="5">+5</button><button type="button" class="rm-ex" style="width:auto;padding:0 10px;margin-left:auto">Remove</button></div>':'<div class="load-controls"><button type="button" class="rm-ex" style="width:auto;padding:0 10px">Remove</button></div>');
   div.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){ex.sug+=+b.dataset.d;div.querySelector('.load-val').textContent=ex.sug+' lb';div.querySelector('.load-box.suggest b').textContent=ex.sug+' lb';toast(ex.name+' adjusted to '+ex.sug+' lb for this client')}});
   div.querySelector('.rm-ex').onclick=function(){clientData[currentClient].ex.splice(idx,1);renderExercises();toast('Removed '+ex.name)};
   wrap.appendChild(div);
@@ -637,7 +677,8 @@ function drawChart(days){
 }
 drawChart(14);
 document.querySelectorAll('#rangeToggle button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#rangeToggle button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');drawChart(+b.dataset.days)}});
-document.getElementById('threadSend').onclick=function(){var inp=document.getElementById('threadInput');if(!inp.value.trim())return;var d=document.createElement('div');d.className='bubble coach';d.innerHTML=inp.value.replace(/</g,'&lt;')+'<small>Coach · Just now</small>';document.getElementById('thread').appendChild(d);inp.value='';toast('Message sent — pinned to Tuesday Lower Body A')};
+function escHtml(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
+document.getElementById('threadSend').onclick=function(){var inp=document.getElementById('threadInput');if(!inp.value.trim())return;var d=document.createElement('div');d.className='bubble coach';d.innerHTML=escHtml(inp.value)+'<small>Coach · Just now</small>';document.getElementById('thread').appendChild(d);inp.value='';toast('Message sent — pinned to Tuesday Lower Body A')};
 
 /* Today */
 document.getElementById('whyBtn').onclick=function(){var w=document.getElementById('whyBox');w.classList.toggle('open');this.textContent=w.classList.contains('open')?'Hide explanation ↑':'Why was this changed? ↓'};
@@ -657,7 +698,7 @@ document.getElementById('timerPlus').onclick=function(){timerSecs+=15;timerTotal
 document.getElementById('timerPause').onclick=function(){timerPaused=!timerPaused;this.textContent=timerPaused?'Resume':'Pause'};
 document.getElementById('timerSkip').onclick=function(){clearInterval(timerInt);document.getElementById('timerBox').style.display='none';toast('Rest skipped')};
 document.querySelectorAll('#rpeRow button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#rpeRow button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');toast('RPE '+b.dataset.rpe+' attached to the last set')}});
-document.getElementById('painBtn').onclick=function(){var p=document.getElementById('painStatus');var on=p.style.display==='none';p.style.display=on?'block':'none';this.textContent=on?'⚑ Pain flagged ✓ (tap to undo)':'⚑ Flag pain';if(on)toast('Pain flag sent to coach exceptions queue')};
+document.getElementById('painBtn').onclick=function(){var p=document.getElementById('painStatus');var on=p.style.display==='none';p.style.display=on?'block':'none';this.textContent=on?'⚑ Pain flagged ✓ (tap to undo)':'⚑ Flag pain';if(on)toast('Pain flag sent — coach notified today, same-day')};
 document.getElementById('nextExBtn').onclick=function(){loadExercise(exIdx+1);toast('Next: '+exercisesLog[exIdx].name)};
 var vidPlaying=false;document.getElementById('videoPlay').onclick=function(){vidPlaying=!vidPlaying;this.textContent=vidPlaying?'❚❚':'▶';document.getElementById('videoLabel').textContent=vidPlaying?'Playing demo… (placeholder in this demo)':'Demo video — licensed library / coach upload'};
 loadExercise(0);
