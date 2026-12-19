@@ -651,14 +651,14 @@ function fcAnalyze(name){
  status.textContent=''; box.style.display='block';
  var stages=[['Reading 33 landmarks…',22],['Measuring angles, bar path, tempo…',48],['Scoring checks vs Pulldown Checks v1.0…',74],['Drafting the summary for the coach…',94]];
  stage.textContent='Got it — '+name+'. Reading 33 landmarks…'; bar.style.width='8%';
- stages.forEach(function(s,i){setTimeout(function(){stage.textContent=s[0];bar.style.width=s[1]+'%'},600*(i+1))});
+ stages.forEach(function(s,i){setTimeout(function(){stage.textContent=s[0];bar.style.width=s[1]+'%'},850*(i+1))});
  setTimeout(function(){
    bar.style.width='100%'; stage.textContent='Done.';
    status.textContent='✓ Analysis ready — the draft below is waiting for coach approval.';
    box.style.display='none'; fcBusy=false;
-   var card=document.getElementById('fcSummaryCard'); if(card){try{card.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){} card.style.boxShadow='0 0 0 2px var(--green)'; setTimeout(function(){card.style.boxShadow=''},2200);}
+   var card=document.getElementById('fcSummaryCard'); if(card){try{card.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){} card.style.boxShadow='0 0 0 3px var(--green)'; setTimeout(function(){card.style.boxShadow=''},4000);}
    toast('Analysis ready — draft waiting for coach approval');
- },600*(stages.length+1));
+ },850*(stages.length+1));
 }
 document.getElementById('fcSampleBtn').onclick=function(){fcAnalyze('Sample set — Maya, Lat Pulldown Set 2')};
 ['fcFileRec','fcFileUp'].forEach(function(id){document.getElementById(id).addEventListener('change',function(){if(this.files&&this.files[0]){fcAnalyze(this.files[0].name)} this.value=''})});
