@@ -338,6 +338,35 @@ table.pricing th{color:var(--muted);font-size:12px;text-transform:uppercase;lett
         <div class="card" style="background:var(--green-dim);border-color:#1E4A3A"><b>Why this matters:</b> <span style="color:var(--muted2);font-size:14px">No re-opening old workouts to guess loads. <b style="color:#fff">Last performance, %1RM, and Suggested load</b> sit on every prescription — and bulk progression / copy-week preserves per-client edits.</span></div>
       </div>
     </div>
+    <div class="card" style="margin-top:14px">
+      <b style="font-size:14px">📷 Scan the room — the workout fits the gym you're in</b>
+      <p style="color:var(--muted2);font-size:13.5px;margin:5px 0 0">Client walks into a different gym — a hotel, a trip, a guest pass — and scans the room. The app identifies the <b style="color:#fff">equipment</b> and the <b style="color:#fff">workout areas</b>, then re-maps today's session using the coach's substitution rules. The scan proposes; the client confirms the list before anything changes; the coach's rules decide the swaps. Areas matter too: warm-up and stretching blocks route to the area built for them, not a random corner.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="button" class="btn primary" id="scanBtn">▶ Scan the sample room — hotel gym</button>
+      </div>
+      <div id="scanProgress" style="display:none;margin-top:14px">
+        <div class="progress"><i id="scanProgBar" style="width:4%"></i></div>
+        <p id="scanStage" style="color:var(--muted2);font-size:13.5px;margin:8px 0 0">Sweeping the room…</p>
+      </div>
+      <p id="scanStatus" style="color:var(--green);font-weight:800;font-size:13.5px;min-height:20px;margin:10px 0 0"></p>
+      <div id="scanResults" style="display:none;margin-top:6px">
+        <p style="font-size:12px;font-weight:800;color:var(--muted);margin:0 0 6px">EQUIPMENT FOUND — TAP ANYTHING WRONG TO CORRECT IT BEFORE CONFIRMING</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="pill green">✓ Dumbbells to 50 lb</span><span class="pill green">✓ Cable station</span><span class="pill green">✓ Bench</span><span class="pill green">✓ Kettlebells to 35 lb</span><span class="pill">✗ No squat rack</span><span class="pill">✗ No barbell</span>
+        </div>
+        <p style="font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px">WORKOUT AREAS FOUND</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="pill green">✓ Stretching / mobility corner — mats, foam rollers</span><span class="pill green">✓ Turf strip</span><span class="pill green">✓ Cardio row</span>
+        </div>
+        <p style="font-size:12px;font-weight:800;color:var(--muted);margin:12px 0 6px">TODAY'S SESSION, RE-MAPPED (COACH'S SUBSTITUTION RULES)</p>
+        <ul style="margin:0;padding-left:18px;color:var(--muted2);font-size:13.5px">
+          <li style="margin:4px 0"><b style="color:#fff">Barbell back squat → Goblet squat, DB 50.</b> No rack, no barbell — pattern and load carried from history.</li>
+          <li style="margin:4px 0"><b style="color:#fff">Barbell row → Cable row.</b> Same pull, same reps.</li>
+          <li style="margin:4px 0"><b style="color:#fff">Warm-up + stretching blocks → the mobility corner.</b> Coach's area guidance routes mobility work to the mats, not the lifting floor.</li>
+        </ul>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">In this demo the scan is simulated. In the real build, identification is a proposal the client confirms — the app never silently changes a workout.</p>
+    </div>
   </section>
 
   <!-- STEP 3 CLIENT FILE -->
@@ -649,6 +678,23 @@ var toastTimer; function toast(msg){var t=document.getElementById('toast');t.tex
 function pilotGo(){showStep(7);setTimeout(function(){var st=document.getElementById('pilotStatus');if(st)st.textContent='';var b=document.getElementById('pilotApply');if(b)b.focus();},60)}
 document.getElementById('pilotCtaHeader').onclick=pilotGo;
 document.getElementById('pilotApply').onclick=function(){this.disabled=true;this.textContent='✓ Application started (demo)';document.getElementById('pilotStatus').textContent='Demo only — in the live product this opens the pilot application: coach details, client count, and migration of your top templates.';toast('Pilot application started (demo)')};
+
+/* Scan the room — simulated equipment + area scan (Step 2) */
+var scanBusy=false;
+function scanRun(){
+ if(scanBusy)return; scanBusy=true;
+ var box=document.getElementById('scanProgress'),bar=document.getElementById('scanProgBar'),stage=document.getElementById('scanStage'),status=document.getElementById('scanStatus'),results=document.getElementById('scanResults');
+ status.textContent=''; results.style.display='none'; box.style.display='block';
+ var stages=[['Identifying equipment…',30],['Finding workout areas…',55],['Re-mapping today\u2019s session with the coach\u2019s rules…',80],['Ready for the client to confirm…',95]];
+ stage.textContent='Sweeping the room…'; bar.style.width='8%';
+ stages.forEach(function(s,i){setTimeout(function(){stage.textContent=s[0];bar.style.width=s[1]+'%'},850*(i+1))});
+ setTimeout(function(){
+   bar.style.width='100%'; box.style.display='none'; results.style.display='block';
+   status.textContent='✓ Scan complete — session re-mapped. Nothing changes until the client confirms the list.';
+   scanBusy=false; toast('Scan complete — session re-mapped for this gym');
+ },850*(stages.length+1));
+}
+document.getElementById('scanBtn').onclick=scanRun;
 
 /* Form Check — capture / simulated analysis */
 var fcBusy=false;
